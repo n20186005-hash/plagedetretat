@@ -1,4 +1,6 @@
-import { CoastalNotice } from "@/components/CoastalNotice";
+import { useTranslation } from "react-i18next";
+import { EtretatRouteGuide } from "@/components/EtretatRouteGuide";
+import { getLanguageConfig } from "@/lib/site";
 import { Link } from "wouter";
 import { ArrowUpRight, Camera, Clock3, Route, Waves } from "lucide-react";
 
@@ -14,10 +16,9 @@ const itinerary = [
   "Finir la journée sur un point haut ou dans le village si vous restez jusqu'en fin d'après-midi.",
 ] as const;
 
-export default function EtretatEn1JourPage() {
+function OriginalDayPlan() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <CoastalNotice />
+    <div>
       <section className="border-b bg-card/35">
         <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
           <div className="flex flex-wrap items-center gap-2">
@@ -25,9 +26,9 @@ export default function EtretatEn1JourPage() {
             <Badge variant="secondary" className="rounded-full">Dernière vérification : 2 novembre 2026</Badge>
           </div>
 
-          <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl">
+          <h2 className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl">
             Étretat en 1 jour : itinéraire simple pour voir la plage, les falaises et les plus beaux panoramas
-          </h1>
+          </h2>
 
           <p className="mt-5 max-w-3xl text-base text-muted-foreground sm:text-lg">
             Si vous n&apos;avez qu&apos;une journée à Étretat, le plus efficace est d&apos;organiser la visite autour de trois
@@ -123,6 +124,18 @@ export default function EtretatEn1JourPage() {
           </div>
         </div>
       </section>
+    </div>
+  );
+}
+
+export default function EtretatEn1JourPage() {
+  const { i18n } = useTranslation();
+  const language = getLanguageConfig(i18n.language).code;
+
+  return (
+    <main className="min-h-screen bg-background text-foreground">
+      <EtretatRouteGuide language={language} />
+      {language === "fr" && <OriginalDayPlan />}
     </main>
   );
 }

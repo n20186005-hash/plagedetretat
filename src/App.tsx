@@ -70,9 +70,7 @@ export function AppRouter() {
         <Route path="/falaises-etretat/">
           {() => (i18n.language === "fr" ? <FalaisesEtretatPage /> : <NotFoundPage />)}
         </Route>
-        <Route path="/etretat-en-1-jour/">
-          {() => (i18n.language === "fr" ? <EtretatEn1JourPage /> : <NotFoundPage />)}
-        </Route>
+        <Route path="/etretat-en-1-jour/" component={EtretatEn1JourPage} />
         <Route path="/points-photo-etretat/">
           {() => (i18n.language === "fr" ? <PointsPhotoEtretatPage /> : <NotFoundPage />)}
         </Route>

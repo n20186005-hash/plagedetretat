@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { DEFAULT_LANGUAGE, getAbsoluteUrl, getLanguageConfig, normalizePath, SITE_URL, SUPPORTED_LANGUAGES, type SupportedLanguageCode } from '@/lib/site';
 
+import { etretatGuide } from "@/lib/etretatGuide";
 import { sectionRoutes } from "@/lib/routes";
 
 type PageMetadata = {
@@ -194,16 +195,10 @@ export function SEO() {
       },
     },
     "/etretat-en-1-jour/": {
-      titles: {
-        fr: "Étretat en 1 jour : itinéraire, plage, falaises et conseils pratiques",
-      },
-      descriptions: {
-        fr: "Préparez une journée à Étretat avec un itinéraire simple : parking, marées, plage, falaises et rythme de visite réaliste.",
-      },
-      supportedLanguages: ["fr"],
-      breadcrumbLabel: {
-        fr: "Étretat en 1 jour",
-      },
+      titles: Object.fromEntries(SUPPORTED_LANGUAGES.map(({ code }) => [code, etretatGuide[code].title])),
+      descriptions: Object.fromEntries(SUPPORTED_LANGUAGES.map(({ code }) => [code, etretatGuide[code].description])),
+      supportedLanguages: SUPPORTED_LANGUAGES.map(({ code }) => code),
+      breadcrumbLabel: Object.fromEntries(SUPPORTED_LANGUAGES.map(({ code }) => [code, etretatGuide[code].nav])),
     },
     "/points-photo-etretat/": {
       titles: {
@@ -291,13 +286,14 @@ export function SEO() {
     });
   }
 
+  const localizedItinerary = normalizedPath === "/etretat-en-1-jour/";
   if (
     normalizedPath === "/galets-etretat/" ||
     normalizedPath === "/que-faire-etretat/" ||
     normalizedPath === "/marees-etretat/" ||
     normalizedPath === "/parking-etretat/" ||
     normalizedPath === "/falaises-etretat/" ||
-    normalizedPath === "/etretat-en-1-jour/" ||
+    localizedItinerary ||
     normalizedPath === "/points-photo-etretat/" ||
     normalizedPath === "/etretat-avec-enfants/"
   ) {
@@ -309,13 +305,13 @@ export function SEO() {
           "@type": "ListItem",
           position: 1,
           name: "Plage d'Étretat",
-          item: `${SITE_URL}/`,
+          item: localizedItinerary ? getAbsoluteUrl(currentLanguage, "/") : `${SITE_URL}/`,
         },
         {
           "@type": "ListItem",
           position: 2,
-          name: routeMetadata?.breadcrumbLabel?.fr ?? "Plage d'Étretat",
-          item: `${SITE_URL}${normalizedPath}`,
+          name: routeMetadata?.breadcrumbLabel?.[localizedItinerary ? currentLanguage : "fr"] ?? "Plage d'Étretat",
+          item: localizedItinerary ? canonicalUrl : `${SITE_URL}${normalizedPath}`,
         },
       ],
     });
