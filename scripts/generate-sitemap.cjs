@@ -47,7 +47,7 @@ const routes = [
     path: '/etretat-en-1-jour/',
     priority: '0.8',
     freq: 'weekly',
-    languages: ['fr'],
+    languages: ['fr', 'en', 'de', 'nl', 'it', 'es', 'zh-TW'],
   },
   {
     path: '/points-photo-etretat/',

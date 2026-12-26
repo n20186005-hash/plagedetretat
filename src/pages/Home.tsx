@@ -45,6 +45,8 @@ import {
 } from "@/components/ui/carousel";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { etretatGuide } from "@/lib/etretatGuide";
+import { getLanguageConfig } from "@/lib/site";
 import { CoastalNotice } from "@/components/CoastalNotice";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -179,7 +181,11 @@ export default function Home({ targetSection }: HomeProps) {
                     <Button asChild variant="outline">
                       <Link href="/que-faire-etretat/">Que faire à Étretat</Link>
                     </Button>
-                  ) : null}
+                  ) : (
+                    <Button asChild variant="outline">
+                      <Link href="/etretat-en-1-jour/">{etretatGuide[getLanguageConfig(i18n.language).code].nav}</Link>
+                    </Button>
+                  )}
                 </div>
 
                 {i18n.language === "fr" ? (
@@ -194,7 +200,7 @@ export default function Home({ targetSection }: HomeProps) {
                       Falaises d&apos;Étretat
                     </Link>
                     <Link href="/etretat-en-1-jour/" className="rounded-2xl border bg-card/60 px-4 py-3 text-sm transition-colors hover:bg-card">
-                      Étretat en 1 jour
+                      {etretatGuide.fr.nav}
                     </Link>
                     <Link href="/points-photo-etretat/" className="rounded-2xl border bg-card/60 px-4 py-3 text-sm transition-colors hover:bg-card">
                       Points photo à Étretat
